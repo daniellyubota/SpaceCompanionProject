@@ -2,7 +2,7 @@
 
 An adaptive AI companion for a top-down, space-themed arena shooter, built in Unity 6. The companion tracks the player's combat behaviour in real time and adapts its own strategy accordingly, rather than following fixed scripted logic.
 
-Built as the Atelier project for the Artificial Intelligence for Games course. See [Space_Companion_CoG.pdf](Space_Companion_CoG.pdf) for the full write-up of related work, system design, evaluation methodology, and results.
+Built as the Atelier project for the Artificial Intelligence for Games course. See [Space_Companion_CoG.pdf](Space_Companion_CoG.pdf) for the full write-up of related work, system design, evaluation methodology, and results, or [Atelier Space AI Companion.pdf](Atelier%20Space%20AI%20Companion.pdf) for a slide presentation summarising the project.
 
 ## How It Works
 
@@ -12,7 +12,6 @@ The companion reacts to that score through two AI layers running at different sp
 
 - **Tier 1 — GOAP** (via the [ReGoap](https://github.com/luxkun/ReGoap) planning library): replans roughly every 0.4s, choosing between an `EngageGoal` (fight actively) and a `SupportGoal` (protect and follow the player). Priorities are remapped from the Aggression Score, in a direction that depends on the active cooperation mode.
 - **Tier 2 — Utility AI**: every frame, `CompanionUtilitySystem` scores four candidate actions — `ChaseEnemy`, `HoldAndFire`, `ProtectPlayer`, `Retreat` — using base weights for the current GOAP role plus live world state (health, enemy distance, threat count), and executes the highest-scoring one.
-
 
 ## Cooperation Modes
 
@@ -69,9 +68,3 @@ Assets/Scripts/
 ## Acknowledgements
 
 Built on [ReGoap](https://github.com/luxkun/ReGoap) (Apache License 2.0) for the GOAP planning layer, bundled under `Assets/Scripts/ReGoap`.
-
-## References
-
-- Scott, G. and Khosmood, F. (2018). *A framework for complementary companion character behavior in video games.* arXiv:1808.09079.
-- Angevine, T. and Khosmood, F. (2016). *MimicA: A general framework for self-learning companion AI behavior.* FDG.
-- Lebedeva, E. and Brown, J. A. (2020). *Companion AI for Starbound game using utility theory.* NIR.
